@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Casey Lester, ERP and business systems leader specializing in Microsoft Dynamics 365 F&O, business transformation, and compliant program delivery.">
+  <meta name="color-scheme" content="light dark">
+  <title>Casey Lester | ERP &amp; Business Systems Leader</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('casey-theme');
+      const preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = savedTheme || preferredTheme;
+    } catch (error) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
+  <style>
+    :root {
+      --ink: #183f3a;
+      --muted: #536c68;
+      --paper: #ffffff;
+      --surface: #ffffff;
+      --line: #d7e7e3;
+      --accent: #6ba99f;
+      --accent-dark: #2f6f66;
+      --accent-soft: #e4f2ef;
+      --spruce: #183f3a;
+      --shadow: 0 22px 60px rgba(24, 63, 58, .13);
+      --radius: 24px;
+      --max: 1160px;
+    }
+    html[data-theme="dark"] {
+      --ink: #edf7f5;
+      --muted: #b9cbd1;
+      --paper: #102e2a;
+      --surface: #183f3a;
+      --line: #3b615b;
+      --accent: #8fc7be;
+      --accent-dark: #b8ded8;
+      --accent-soft: #244f49;
+      --spruce: #183f3a;
+      --shadow: 0 22px 60px rgba(3, 22, 19, .3);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: color .28s ease, background-color .28s ease;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      z-index: -1;
+      background-image: radial-gradient(rgba(107,169,159,.2) .7px, transparent .7px);
+      background-size: 18px 18px;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    .container { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
+    .skip-link {
+      position: fixed; left: 18px; top: -80px; z-index: 100;
+      background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px;
+    }
+    .skip-link:focus { top: 18px; }
+
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      border-bottom: 1px solid transparent;
+      transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    header.scrolled {
+      background: rgba(255,255,255,.92); border-color: rgba(24,63,58,.09);
+      box-shadow: 0 8px 30px rgba(24,63,58,.08); backdrop-filter: blur(16px);
+    }
+    html[data-theme="dark"] header.scrolled { background: rgba(16,46,42,.93); border-color: rgba(143,199,190,.2); box-shadow: 0 8px 30px rgba(3,22,19,.24); }
+    .nav-wrap { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; letter-spacing: -.02em; }
+    .brand-mark {
+      width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px;
+      background: var(--spruce); color: #fff; font-size: .82rem; letter-spacing: .04em;
+      box-shadow: 0 8px 20px rgba(24,63,58,.2);
+    }
+    nav ul { display: flex; align-items: center; gap: 5px; list-style: none; margin: 0; padding: 0; }
+    nav a { display: block; padding: 9px 11px; border-radius: 9px; text-decoration: none; color: var(--muted); font-size: .89rem; font-weight: 650; }
+    nav a:hover, nav a.active { color: var(--accent-dark); background: var(--accent-soft); }
+    .menu-button { display: none; border: 0; background: transparent; padding: 8px; border-radius: 9px; color: var(--ink); }
+    .menu-button svg { display: block; }
+    .theme-toggle { width: 44px; height: 44px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 13px; color: var(--ink); background: var(--surface); cursor: pointer; transition: transform .22s ease, color .22s ease, border-color .22s ease, background-color .22s ease; }
+    .theme-toggle:hover { transform: translateY(-2px) rotate(5deg); color: var(--accent-dark); border-color: var(--accent); background: var(--accent-soft); }
+    .theme-toggle svg { width: 20px; height: 20px; }
+    .theme-toggle .moon-icon { display: none; }
+    html[data-theme="dark"] .theme-toggle .sun-icon { display: none; }
+    html[data-theme="dark"] .theme-toggle .moon-icon { display: block; }
+
+    .hero { min-height: 790px; padding: 150px 0 90px; display: grid; align-items: center; position: relative; }
+    .hero::after {
+      content: ""; position: absolute; width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(107,169,159,.24), rgba(107,169,159,0) 67%);
+      right: -240px; top: 20px; z-index: -1;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 70px; }
+    .eyebrow { display: flex; align-items: center; gap: 11px; margin: 0 0 18px; color: var(--accent-dark); font-size: .78rem; letter-spacing: .17em; text-transform: uppercase; font-weight: 800; }
+    .eyebrow::before { content: ""; width: 31px; height: 2px; background: var(--accent); }
+    h1 { margin: 0; max-width: 780px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.6rem, 7vw, 6.9rem); font-weight: 500; line-height: .94; letter-spacing: -.055em; }
+    .hero-title { margin: 24px 0 15px; font-size: clamp(1.18rem, 2.2vw, 1.55rem); font-weight: 750; color: var(--accent-dark); }
+    .hero-copy { max-width: 680px; margin: 0; color: var(--muted); font-size: 1.06rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px; padding: 0 21px; border: 1px solid var(--ink); border-radius: 13px; text-decoration: none; font-size: .93rem; font-weight: 750; transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease, border-color .22s ease, color .22s ease; }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(11,31,51,.17); }
+    .button.primary { background: var(--spruce); border-color: var(--spruce); color: #fff; }
+    .button.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .button.secondary { background: rgba(255,255,255,.78); }
+    .button.secondary:hover { color: var(--spruce); background: var(--accent); border-color: var(--accent); }
+    html[data-theme="dark"] .button.primary:hover { color: var(--spruce); background: var(--accent); border-color: var(--accent); }
+    html[data-theme="dark"] .button.secondary { background: rgba(24,63,58,.82); }
+    .button:focus-visible, nav a:focus-visible, .menu-button:focus-visible, .theme-toggle:focus-visible { outline: 3px solid rgba(107,169,159,.48); outline-offset: 3px; }
+    .hero-card { position: relative; padding: 34px; border: 1px solid rgba(255,255,255,.65); border-radius: 30px; color: #fff; background: var(--spruce); box-shadow: var(--shadow); overflow: hidden; }
+    .hero-card-label { color: #a8d5cc; font-size: .74rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 800; }
+    .hero-card h2 { margin: 18px 0 25px; font-family: Georgia, serif; font-size: 2.1rem; line-height: 1.12; font-weight: 500; }
+    .focus-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+    .focus-list li { display: flex; align-items: center; gap: 12px; border-top: 1px solid rgba(255,255,255,.12); padding: 13px 0; font-size: .9rem; color: #dfecea; }
+    .focus-list li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #78aaa4; flex: 0 0 auto; }
+    .location { display: flex; align-items: center; gap: 8px; margin-top: 24px; color: #a8c5c2; font-size: .83rem; }
+
+    section { padding: 108px 0; }
+    .section-head { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: end; margin-bottom: 54px; }
+    .section-kicker { margin: 0 0 11px; color: var(--accent); font-size: .76rem; letter-spacing: .17em; text-transform: uppercase; font-weight: 800; }
+    h2.section-title { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.5rem, 4.7vw, 4.4rem); line-height: 1.02; letter-spacing: -.04em; font-weight: 500; }
+    .section-intro { margin: 0; color: var(--muted); font-size: 1.03rem; }
+
+    .about { background: var(--surface); border-block: 1px solid var(--line); }
+    .leadership-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 0 0 55px; }
+    .leadership-highlight { min-height: 210px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-content: start; padding: 30px; border: 1px solid var(--line); border-radius: 22px; background: var(--accent-soft); position: relative; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .leadership-highlight:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 18px 38px rgba(24,63,58,.1); }
+    .leadership-number { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: var(--spruce); color: #fff; font-family: Georgia, serif; font-size: 1.15rem; }
+    .leadership-highlight h3 { margin: 1px 0 8px; font-family: Georgia, serif; font-size: 1.45rem; line-height: 1.15; font-weight: 500; }
+    .leadership-highlight p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; }
+    .about-copy { font-size: 1.08rem; color: var(--muted); }
+    .about-copy p { margin-top: 0; }
+    .about-copy p:first-child { color: var(--ink); font-size: 1.32rem; line-height: 1.55; }
+    .education-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+    .education-card h3 { margin: 0 0 22px; font-size: .8rem; letter-spacing: .15em; color: var(--accent-dark); text-transform: uppercase; }
+    .edu-item + .edu-item { margin-top: 23px; padding-top: 23px; border-top: 1px solid var(--line); }
+    .edu-item strong { display: block; font-size: 1rem; }
+    .edu-item span { display: block; margin-top: 3px; color: var(--muted); font-size: .88rem; }
+    .credential { margin-top: 25px; padding: 18px; background: var(--accent-soft); border-radius: 15px; color: var(--accent-dark); font-size: .88rem; font-weight: 720; }
+
+    .numbers { padding: 0; background: var(--surface); }
+    .numbers-wrap { transform: translateY(1px); display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); background: var(--spruce); color: #fff; border-radius: 26px; overflow: hidden; box-shadow: var(--shadow); }
+    .number { padding: 37px 29px; min-height: 190px; position: relative; }
+    .number + .number { border-left: 1px solid rgba(255,255,255,.12); }
+    .number strong { display: block; color: #fff; font-family: Georgia, serif; font-size: clamp(2.6rem, 4vw, 4.2rem); line-height: 1; font-weight: 500; letter-spacing: -.04em; }
+    .number strong em { color: #78aaa4; font-size: .62em; font-style: normal; }
+    .number span { display: block; margin-top: 15px; color: #b7cbc8; font-size: .86rem; line-height: 1.45; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .skill-card { background: rgba(255,255,255,.72); border: 1px solid var(--line); border-radius: 19px; padding: 27px; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+    .skill-card:hover { transform: translateY(-4px); border-color: #a9c8c4; box-shadow: 0 18px 40px rgba(11,31,51,.09); }
+    .skill-icon { width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-dark); font-weight: 850; font-size: .78rem; }
+    .skill-card h3 { margin: 19px 0 7px; font-size: 1.06rem; }
+    .skill-card p { margin: 0; color: var(--muted); font-size: .88rem; }
+
+    .experience { background: var(--surface); border-block: 1px solid var(--line); }
+    .timeline { max-width: 980px; margin-left: auto; }
+    .role { display: grid; grid-template-columns: 215px 1fr; gap: 45px; padding: 0 0 50px; position: relative; }
+    .role:last-child { padding-bottom: 0; }
+    .role::before { content: ""; position: absolute; left: 230px; top: 9px; bottom: -10px; width: 1px; background: var(--line); }
+    .role:last-child::before { bottom: auto; height: 0; }
+    .role::after { content: ""; position: absolute; left: 225px; top: 7px; width: 11px; height: 11px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); box-sizing: border-box; }
+    .role-meta { text-align: right; padding-right: 15px; }
+    .role-meta strong { display: block; font-size: .88rem; }
+    .role-meta span { display: block; color: var(--muted); font-size: .79rem; margin-top: 3px; }
+    .role-content { padding-left: 25px; }
+    .role-content h3 { margin: 0; font-size: 1.23rem; line-height: 1.3; }
+    .role-content .company { display: block; margin: 4px 0 14px; color: var(--accent-dark); font-weight: 720; font-size: .91rem; }
+    .role-content p { margin: 0; color: var(--muted); font-size: .91rem; }
+    .role-content ul { margin: 13px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; }
+    .role-content li + li { margin-top: 6px; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project { min-height: 290px; display: flex; flex-direction: column; padding: 31px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); position: relative; overflow: hidden; transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease, background-color .28s ease; }
+    .project::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, rgba(47,111,104,.08), transparent 42%); opacity: 0; transition: opacity .28s ease; }
+    .project:hover { transform: translateY(-7px); border-color: #9fc1bd; box-shadow: 0 22px 48px rgba(11,31,51,.12); }
+    .project:hover::before { opacity: 1; }
+    .project.featured { color: #fff; background: var(--spruce); border-color: var(--spruce); }
+    .project.featured:hover { background: #24564f; border-color: #24564f; }
+    .project-number { color: var(--accent); font-family: Georgia, serif; font-size: 1.05rem; }
+    .project.featured .project-number { color: #78aaa4; }
+    .project h3 { margin: auto 0 12px; font-family: Georgia, serif; font-size: 1.62rem; line-height: 1.15; font-weight: 500; }
+    .project p { margin: 0; color: var(--muted); font-size: .89rem; }
+    .project.featured p { color: #bcd0cd; }
+    .project-tag { align-self: flex-start; margin-top: 20px; padding: 6px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; font-weight: 800; }
+    .project.featured .project-tag { background: rgba(255,255,255,.1); color: #bfe2dc; }
+
+    .contact { padding-bottom: 70px; }
+    .contact-card { padding: 70px; border-radius: 30px; background: var(--accent-soft); border: 1px solid #bfd7d3; position: relative; overflow: hidden; }
+    .contact-card::after { content: ""; position: absolute; right: -90px; top: -100px; width: 310px; height: 310px; border: 1px solid rgba(47,111,104,.18); border-radius: 50%; box-shadow: 0 0 0 45px rgba(47,111,104,.05), 0 0 0 90px rgba(47,111,104,.03); }
+    .contact-card h2 { max-width: 700px; margin: 0; font-family: Georgia, serif; font-size: clamp(2.5rem, 5vw, 4.8rem); line-height: 1; letter-spacing: -.045em; font-weight: 500; }
+    .contact-card > p { max-width: 650px; margin: 22px 0 30px; color: var(--muted); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; position: relative; z-index: 2; }
+    footer { padding: 0 0 35px; color: var(--muted); font-size: .8rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; padding-top: 25px; border-top: 1px solid var(--line); }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 920px) {
+      .menu-button { display: block; }
+      nav { position: absolute; top: 68px; left: 20px; right: 20px; padding: 10px; border: 1px solid var(--line); border-radius: 17px; background: rgba(255,255,255,.97); box-shadow: var(--shadow); opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+      html[data-theme="dark"] nav { background: rgba(21,53,76,.98); }
+      nav.open { opacity: 1; transform: none; pointer-events: auto; }
+      nav ul { display: grid; }
+      nav a { padding: 11px 13px; }
+      .hero { min-height: auto; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 45px; }
+      .hero-card { max-width: 560px; }
+      .section-head { grid-template-columns: 1fr; gap: 20px; }
+      .numbers-wrap { grid-template-columns: repeat(2, 1fr); }
+      .number:nth-child(3) { border-left: 0; border-top: 1px solid rgba(255,255,255,.12); }
+      .number:nth-child(4) { border-top: 1px solid rgba(255,255,255,.12); }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 650px) {
+      .container { width: min(calc(100% - 28px), var(--max)); }
+      .brand span:last-child { display: none; }
+      .hero { padding: 125px 0 70px; }
+      h1 { font-size: clamp(3.35rem, 19vw, 5.2rem); }
+      section { padding: 78px 0; }
+      .hero-card { padding: 27px; }
+      .numbers-wrap { grid-template-columns: 1fr; }
+      .number { min-height: auto; padding: 29px 25px; }
+      .number + .number { border-left: 0; border-top: 1px solid rgba(255,255,255,.12); }
+      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+      .leadership-strip { grid-template-columns: 1fr; }
+      .role { grid-template-columns: 1fr; gap: 9px; padding-left: 25px; }
+      .role::before { left: 3px; top: 8px; bottom: -10px; }
+      .role::after { left: -2px; top: 7px; }
+      .role-meta { text-align: left; padding: 0; }
+      .role-meta strong, .role-meta span { display: inline; }
+      .role-meta span::before { content: " · "; }
+      .role-content { padding-left: 0; }
+      .contact-card { padding: 42px 25px; }
+      .contact-links .button { width: 100%; }
+      .footer-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Casey Lester, home">
+        <span class="brand-mark">CL</span><span>Casey Lester</span>
+      </a>
+      <div class="nav-actions">
+        <nav id="site-nav" aria-label="Primary navigation">
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch color theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+        </button>
+        <button class="menu-button" type="button" aria-label="Open navigation" aria-controls="site-nav" aria-expanded="false">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal visible">
+          <p class="eyebrow">ERP &amp; Business Systems Leader</p>
+          <h1>Casey<br>Lester</h1>
+          <p class="hero-title">Turning complex systems into clear business outcomes.</p>
+          <p class="hero-copy">ERP and business systems leader with deep expertise in D365 F&amp;O, cross-functional program delivery, SOX/GxP controls, and business transformation.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#experience">Explore experience <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="mailto:Casey.lester0527@gmail.com">Get in touch</a>
+          </div>
+        </div>
+        <aside class="hero-card reveal" aria-label="Areas of focus">
+          <span class="hero-card-label">What I lead</span>
+          <h2>People, programs &amp; enterprise delivery.</h2>
+          <ul class="focus-list">
+            <li>Team of 5 developers</li>
+            <li>D365 Supply Chain Implementation</li>
+            <li>Consultant, partner &amp; vendor governance</li>
+            <li>Cross-functional business partnership</li>
+          </ul>
+          <div class="location">Enterprise systems · Regulated environments</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><p class="section-kicker">01 / About</p><h2 class="section-title">At the intersection of business and technology.</h2></div>
+          <p class="section-intro">A track record spanning ERP ownership, procurement, implementation consulting, project delivery, and business partnership—grounded in disciplined governance and practical results.</p>
+        </div>
+        <div class="leadership-strip" aria-label="Leadership highlights">
+          <article class="leadership-highlight reveal">
+            <span class="leadership-number" aria-hidden="true">5</span>
+            <div><h3>Developer Team Leadership</h3><p>Manage workload and priorities for a team of five developers, along with contract renewal negotiations and delivery accountability.</p></div>
+          </article>
+          <article class="leadership-highlight reveal">
+            <span class="leadership-number" aria-hidden="true">IT</span>
+            <div><h3>Supply Chain Implementation</h3><p>IT lead program-managing cross-functional workstreams, RAID governance, system alignment, testing, and go-live readiness.</p></div>
+          </article>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>I lead ERP and business systems work that connects technical execution with the priorities of Finance, Supply Chain, IT, Quality, and executive leadership.</p>
+            <p>My experience covers D365 upgrades, system administration, change controls, validation, integrations, custom enhancements, process improvement, and post-acquisition integration support. Across each initiative, I focus on clear requirements, aligned stakeholders, delivery accountability, and systems that work better for the people using them.</p>
+            <p>I also bring a strong people and culture orientation, including leadership of IT culture initiatives and employee resource groups.</p>
+          </div>
+          <aside class="education-card reveal">
+            <h3>Education &amp; certification</h3>
+            <div class="edu-item"><strong>MBA, Finance</strong><span>Belmont University · 2018 · GPA 3.98</span><span>Most Outstanding Belmont Student</span></div>
+            <div class="edu-item"><strong>Marketing &amp; Business Analytics</strong><span>University of Tennessee, Knoxville · 2015</span><span>Psychology minor · Magna Cum Laude · GPA 3.7</span></div>
+            <div class="edu-item"><strong>International Marketing</strong><span>Barcelona International College · 2015</span><span>First place, case competition</span></div>
+            <div class="credential">Microsoft Dynamics 365 Finance Functional Consultant Associate · January 2025</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="numbers" aria-label="Career highlights">
+      <div class="container">
+        <div class="numbers-wrap reveal">
+          <div class="number"><strong><em>~$</em>1M</strong><span>annual D365 licensing savings delivered through a role redesign</span></div>
+          <div class="number"><strong>101</strong><span>projects led across 2023 and 2024 at Revance Therapeutics</span></div>
+          <div class="number"><strong>1,200<em>+</em></strong><span>D365 business tickets and incidents resolved for Finance and Supply Chain</span></div>
+          <div class="number"><strong>150<em>+</em></strong><span>sourcing projects led in 2021, generating $500K+ in savings</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><p class="section-kicker">02 / Skills</p><h2 class="section-title">Built for complex, regulated environments.</h2></div>
+          <p class="section-intro">Technical depth in enterprise systems paired with the program leadership, communication, and governance needed to move cross-functional work forward.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card reveal"><span class="skill-icon">D365</span><h3>ERP Leadership</h3><p>D365 Finance &amp; Operations ownership, administration, configuration, workflows, security roles, and roadmap planning.</p></article>
+          <article class="skill-card reveal"><span class="skill-icon">PGM</span><h3>Program Delivery</h3><p>Cross-functional planning, RAID governance, release management, testing coordination, deployment, and go-live readiness.</p></article>
+          <article class="skill-card reveal"><span class="skill-icon">GRC</span><h3>Compliance &amp; Controls</h3><p>SOX administration, GxP validation, SDLC processes, change controls, audit evidence, and access maintenance.</p></article>
+          <article class="skill-card reveal"><span class="skill-icon">BP</span><h3>Business Partnership</h3><p>Stakeholder alignment across Finance, Supply Chain, IT, Quality, auditors, vendors, and executive leadership.</p></article>
+          <article class="skill-card reveal"><span class="skill-icon">BI</span><h3>Process &amp; Reporting</h3><p>Requirements, gap analysis, SOPs, Management Reporter, dashboards, phase-gating, and portfolio transparency.</p></article>
+          <article class="skill-card reveal"><span class="skill-icon">PA</span><h3>Automation &amp; Integration</h3><p>Power Automate approvals, punchout integrations, payment-vendor integrations, ISV upgrades, and custom enhancements.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><p class="section-kicker">03 / Experience</p><h2 class="section-title">A career of expanding scope and impact.</h2></div>
+          <p class="section-intro">From hands-on systems implementation and procurement operations to enterprise ERP ownership and strategic IT business partnership.</p>
+        </div>
+        <div class="timeline">
+          <article class="role reveal"><div class="role-meta"><strong>Feb 2025—Present</strong><span>San Diego, CA</span></div><div class="role-content"><h3>Manager, Corporate IT Business Partner</h3><span class="company">Avidity Biosciences: A Novartis Company</span><p>Primary IT business partner for Finance and IT lead for D365 delivery, upgrades, governance, and cross-functional transformation.</p><ul><li>Delivered 46 projects in 2025 across configurations, enhancements, and code changes.</li><li>Manage priorities for five developers and lead consultant, partner, and vendor accountability.</li><li>Serve as a liaison between Avidity teams and Novartis partners during integration.</li></ul></div></article>
+          <article class="role reveal"><div class="role-meta"><strong>Apr 2024—Feb 2025</strong><span>Newark, CA</span></div><div class="role-content"><h3>Manager, ERP</h3><span class="company">Revance Therapeutics, Inc.</span><p>Directed D365 F&amp;O administration for Supply Chain and Finance and served as system owner and administrator for D365 and Fastpath.</p><ul><li>Managed five D365 upgrades and enterprise SOX/GxP requirements.</li><li>Achieved $27.2K in Microsoft license renewal savings.</li><li>Managed consultants and a managed service provider while presenting ERP strategy to leadership.</li></ul></div></article>
+          <article class="role reveal"><div class="role-meta"><strong>Jul 2022—Apr 2024</strong><span>Newark, CA</span></div><div class="role-content"><h3>Business Analyst, IT General &amp; Administration</h3><span class="company">Revance Therapeutics, Inc.</span><p>Served as D365 business analyst, technical analyst, and trainer across end-to-end Finance and Supply Chain operations.</p><ul><li>Authored developer requirements and configured security roles.</li><li>Led functional implementations, including three outside payment-vendor integrations.</li><li>Supported quarterly SOX/GxP controls and audit evidence.</li></ul></div></article>
+          <article class="role reveal"><div class="role-meta"><strong>Mar 2021—Jul 2022</strong><span>Nashville, TN</span></div><div class="role-content"><h3>Indirect Procurement Manager</h3><span class="company">National Seating &amp; Mobility</span><p>Led sourcing work across corporate and operational teams while supporting D365 purchasing, punchout setup, policies, and data imports and exports.</p></div></article>
+          <article class="role reveal"><div class="role-meta"><strong>Feb 2020—Feb 2021</strong><span>Nashville, TN</span></div><div class="role-content"><h3>Dynamics 365 Implementation Consultant</h3><span class="company">National Seating &amp; Mobility</span><p>D365 F&amp;O subject matter expert for Procurement and Accounts Payable, creating workflows, business rules, training materials, and education for 300+ employees.</p></div></article>
+          <article class="role reveal"><div class="role-meta"><strong>May 2018—Jan 2021</strong><span>Nashville, TN</span></div><div class="role-content"><h3>Procurement Specialist &amp; Fleet Manager</h3><span class="company">National Seating &amp; Mobility</span><p>Directed operations for a 700+ vehicle fleet with a $9M annual budget and developed monthly KPI presentations for C-suite executives.</p></div></article>
+          <article class="role reveal"><div class="role-meta"><strong>Jan 2016—Aug 2017</strong><span>Nashville, TN</span></div><div class="role-content"><h3>Project Manager</h3><span class="company">Courier Printing: An RR Donnelley Company</span><p>Managed concurrent print manufacturing projects, optimized workflows, and supported on-time delivery in a fast-paced environment.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><p class="section-kicker">04 / Selected Projects</p><h2 class="section-title">Transformation in action.</h2></div>
+          <p class="section-intro">Representative initiatives across implementation, automation, cost optimization, governance, and operational transparency.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project featured reveal"><span class="project-number">01</span><h3>D365 Supply Chain Implementation</h3><p>IT lead program-managing workstreams, aligning system setup to requirements, establishing RAID governance, and driving testing and go-live readiness across IT, QA, Finance, Supply Chain, and business stakeholders.</p><span class="project-tag">Program leadership</span></article>
+          <article class="project reveal"><span class="project-number">02</span><h3>D365 Role Redesign</h3><p>Led a cross-functional redesign and company-wide training for the standard D365 user role, producing nearly $1M in annual licensing savings while maintaining business continuity.</p><span class="project-tag">Cost optimization</span></article>
+          <article class="project reveal"><span class="project-number">03</span><h3>Approval Automation</h3><p>Automated D365 approvals through Teams and email with Power Automate—from stakeholder requirements and developer documentation through scenario testing and end-user training.</p><span class="project-tag">Automation</span></article>
+          <article class="project featured reveal"><span class="project-number">04</span><h3>IT Portfolio Visibility</h3><p>Built a Smartsheet-based intake form, portfolio tracker, and dashboard to improve delivery transparency, prioritization, and stakeholder alignment.</p><span class="project-tag">Portfolio governance</span></article>
+          <article class="project featured reveal"><span class="project-number">05</span><h3>Phase-Gating Framework</h3><p>Developed and implemented Revance's first phase-gating process to strengthen project governance, streamline decisions, and improve milestone accountability.</p><span class="project-tag">Process improvement</span></article>
+          <article class="project reveal"><span class="project-number">06</span><h3>Enterprise Integrations</h3><p>Led payment-vendor integrations and punchout onboarding initiatives that automated processes and supported procurement efficiency and evolving business needs.</p><span class="project-tag">Integrations</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <p class="section-kicker">05 / Contact</p>
+          <h2>Let's connect.</h2>
+          <p>For professional opportunities and conversations about ERP, business systems, and transformation, reach out by email or LinkedIn.</p>
+          <div class="contact-links">
+            <a class="button primary" href="mailto:Casey.lester0527@gmail.com">Casey.lester0527@gmail.com</a>
+            <a class="button secondary" href="https://www.linkedin.com/in/CaseyLester0527" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row"><span>© <span id="year"></span> Casey Lester</span><span>ERP · Business Systems · Transformation</span></div>
+  </footer>
+
+  <script>
+    const header = document.querySelector('#site-header');
+    const menuButton = document.querySelector('.menu-button');
+    const themeToggle = document.querySelector('.theme-toggle');
+    const nav = document.querySelector('#site-nav');
+    const navLinks = [...document.querySelectorAll('nav a')];
+    const sections = [...document.querySelectorAll('main section[id]')];
+
+    const updateThemeControl = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeToggle.setAttribute('aria-pressed', String(dark));
+    };
+    updateThemeControl();
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = nextTheme;
+      try { localStorage.setItem('casey-theme', nextTheme); } catch (error) { /* Theme still applies for this visit. */ }
+      updateThemeControl();
+    });
+
+    const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 18);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+
+    menuButton.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    });
+    navLinks.forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation');
+    }));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        nav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => revealObserver.observe(el));
+
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          const active = link.getAttribute('href') === '#' + entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach(section => sectionObserver.observe(section));
+
+    document.querySelector('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
